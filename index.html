@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seguimiento Ingresos Zajuna - Deserción | SENA ADSO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sena-verde: #39a900;
+  --sena-naranja: #ff6b00;
+  --texto: #1a1a2e;
+  --texto-dim: #4a5568;
+  --texto-dimmer: #718096;
+  --bg: #f8fafc;
+  --borde: #e2e8f0;
+  --acento-azul: #3b82f6;
+  --acento-purpura: #8b5cf6;
+  --alerta-amarillo: #f59e0b;
+  --alerta-rojo: #ef4444;
+  --exito-verde: #10b981;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family:'Inter',sans-serif;
+  color: var(--texto);
+  background: var(--bg);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* ═══════════ TOPBAR ═══════════ */
+.topbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--borde);
+  padding:16px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.topbar-left {
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.sena-logo {
+  background: var(--sena-verde);
+  color:#fff;
+  font-weight:900;
+  font-size:18px;
+  padding:8px 16px;
+  border-radius:8px;
+  letter-spacing:1px;
+}
+
+.topbar-brand {
+  font-family:'Syne',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  color: var(--texto);
+}
+
+.topbar-sub {
+  font-size:12px;
+  color: var(--texto-dim);
+  margin-top:2px;
+}
+
+/* ═══════════ CONTENEDOR PRINCIPAL ═══════════ */
+.container {
+  max-width:1400px;
+  margin:0 auto;
+  padding:48px 32px;
+}
+
+/* ═══════════ HEADER ═══════════ */
+.page-header {
+  margin-bottom:48px;
+  text-align:center;
+}
+
+.page-tag {
+  display:inline-block;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:8px 16px;
+  border-radius:20px;
+  margin-bottom:16px;
+  background: rgba(239,68,68,0.1);
+  color: var(--alerta-rojo);
+}
+
+.page-titulo {
+  font-family:'Syne',sans-serif;
+  font-size:clamp(32px, 5vw, 48px);
+  font-weight:800;
+  line-height:1.2;
+  color: var(--texto);
+  margin-bottom:16px;
+}
+
+.page-desc {
+  font-size:18px;
+  color: var(--texto-dim);
+  max-width:900px;
+  margin:0 auto 24px;
+  line-height:1.7;
+}
+
+/* ═══════════ ALERTA NORMATIVA ═══════════ */
+.normativa-box {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  border-left:4px solid var(--alerta-amarillo);
+  border-radius:12px;
+  padding:24px 32px;
+  margin:32px auto;
+  max-width:1000px;
+  box-shadow: 0 4px 12px rgba(245,158,11,0.1);
+}
+
+.normativa-header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.normativa-icon {
+  font-size:28px;
+}
+
+.normativa-titulo {
+  font-family:'Syne',sans-serif;
+  font-size:20px;
+  font-weight:800;
+  color: var(--texto);
+}
+
+.normativa-texto {
+  font-size:15px;
+  line-height:1.8;
+  color: var(--texto-dim);
+  margin-bottom:16px;
+  font-style:italic;
+  padding-left:40px;
+  border-left:2px solid var(--alerta-amarillo);
+}
+
+.normativa-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background: var(--alerta-amarillo);
+  color:#fff;
+  text-decoration:none;
+  padding:12px 24px;
+  border-radius:8px;
+  font-weight:700;
+  font-size:14px;
+  transition:all .25s;
+  box-shadow: 0 2px 8px rgba(245,158,11,0.3);
+}
+
+.normativa-link:hover {
+  background: #d97706;
+  transform:translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+}
+
+/* ═══════════ ESTADÍSTICAS ═══════════ */
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+  gap:24px;
+  margin:32px 0;
+}
+
+.stat-card {
+  background:#fff;
+  border-radius:16px;
+  padding:24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border:2px solid var(--borde);
+  text-align:center;
+  transition:all .3s;
+}
+
+.stat-card:hover {
+  transform:translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.stat-numero {
+  font-family:'Syne',sans-serif;
+  font-size:48px;
+  font-weight:800;
+  margin-bottom:8px;
+}
+
+.stat-label {
+  font-size:14px;
+  color: var(--texto-dim);
+  font-weight:600;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.stat-card.activo { border-color: var(--exito-verde); }
+.stat-card.activo .stat-numero { color: var(--exito-verde); }
+
+.stat-card.alerta { border-color: var(--alerta-amarillo); }
+.stat-card.alerta .stat-numero { color: var(--alerta-amarillo); }
+
+.stat-card.desercion { border-color: var(--alerta-rojo); }
+.stat-card.desercion .stat-numero { color: var(--alerta-rojo); }
+
+/* ═══════════ LEYENDA ═══════════ */
+.leyenda-box {
+  background:#fff;
+  border-radius:16px;
+  padding:24px 32px;
+  margin:32px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border:2px solid var(--borde);
+}
+
+.leyenda-titulo {
+  font-family:'Syne',sans-serif;
+  font-size:18px;
+  font-weight:800;
+  color: var(--texto);
+  margin-bottom:16px;
+}
+
+.leyenda-items {
+  display:flex;
+  flex-wrap:wrap;
+  gap:24px;
+}
+
+.leyenda-item {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.leyenda-color {
+  width:24px;
+  height:24px;
+  border-radius:6px;
+}
+
+.leyenda-texto {
+  font-size:14px;
+  color: var(--texto-dim);
+  font-weight:600;
+}
+
+/* ═══════════ TABLA ═══════════ */
+.tabla-container {
+  background:#fff;
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border:2px solid var(--borde);
+}
+
+.tabla-header {
+  background: linear-gradient(135deg, var(--sena-verde), #2d7a00);
+  color:#fff;
+  padding:20px 32px;
+}
+
+.tabla-header h3 {
+  font-family:'Syne',sans-serif;
+  font-size:22px;
+  font-weight:800;
+  margin-bottom:4px;
+}
+
+.tabla-header p {
+  font-size:14px;
+  opacity:0.9;
+}
+
+.tabla-wrapper {
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+thead {
+  background: var(--bg);
+  border-bottom:2px solid var(--borde);
+}
+
+thead th {
+  padding:16px;
+  text-align:left;
+  font-size:13px;
+  font-weight:700;
+  color: var(--texto-dim);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+tbody tr {
+  border-bottom:1px solid var(--borde);
+  transition:background .2s;
+}
+
+tbody tr:hover {
+  background: var(--bg);
+}
+
+tbody td {
+  padding:16px;
+  font-size:14px;
+}
+
+.nombre-cell {
+  font-weight:600;
+  color: var(--texto);
+}
+
+.numero-cell {
+  color: var(--texto-dimmer);
+  font-size:13px;
+}
+
+.ingreso-cell {
+  font-family:'Courier New', monospace;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.status-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:0.5px;
+}
+
+.status-badge.activo {
+  background: rgba(16,185,129,0.1);
+  color: var(--exito-verde);
+}
+
+.status-badge.alerta {
+  background: rgba(245,158,11,0.1);
+  color: var(--alerta-amarillo);
+}
+
+.status-badge.desercion {
+  background: rgba(239,68,68,0.1);
+  color: var(--alerta-rojo);
+}
+
+.status-badge.nunca {
+  background: rgba(107,114,128,0.1);
+  color: #6b7280;
+}
+
+/* ═══════════ FOOTER ═══════════ */
+footer {
+  margin-top:64px;
+  padding:32px;
+  text-align:center;
+  font-size:13px;
+  color: var(--texto-dimmer);
+  border-top:1px solid var(--borde);
+}
+
+footer p {
+  margin:4px 0;
+}
+
+footer span {
+  font-weight:600;
+  color: var(--texto-dim);
+}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction:column;
+    gap:16px;
+    padding:16px;
+  }
+  
+  .stats-grid {
+    grid-template-columns:1fr;
+  }
+  
+  .leyenda-items {
+    flex-direction:column;
+  }
+  
+  thead th:nth-child(1) {
+    min-width:50px;
+  }
+  
+  tbody td:nth-child(2) {
+    min-width:200px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ TOPBAR ═══════════ -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="sena-logo">SENA</div>
+    <div>
+      <div class="topbar-brand">Análisis y Desarrollo de Software</div>
+      <div class="topbar-sub">Centro Agroempresarial y Desarrollo Pecuario del Huila</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONTENEDOR PRINCIPAL ═══════════ -->
+<div class="container">
+  
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="page-tag">⚠️ Control de Deserción</div>
+    <h1 class="page-titulo">Seguimiento de Ingresos a Zajuna</h1>
+    <p class="page-desc">
+      Monitoreo del último ingreso de los aprendices a la plataforma virtual de aprendizaje, 
+      de acuerdo con el Acuerdo SENA 0009-2024 sobre deserción académica.
+    </p>
+  </div>
+
+  <!-- ALERTA NORMATIVA -->
+  <div class="normativa-box">
+    <div class="normativa-header">
+      <span class="normativa-icon">📋</span>
+      <h3 class="normativa-titulo">Acuerdo SENA 0009 de 2024 - Artículo 30: Deserción</h3>
+    </div>
+    <p class="normativa-texto">
+      En la formación bajo la modalidad virtual en etapa lectiva, se presenta cuando el aprendiz 
+      <strong>no ingresa a su ambiente virtual de formación (plataforma LMS) durante veinte (20) días consecutivos</strong>, 
+      sin previa justificación soportada ante el sistema de gestión académico-administrativo.
+    </p>
+    <div style="background:rgba(239,68,68,0.1); border-left:3px solid var(--alerta-rojo); padding:16px; border-radius:8px; margin:16px 0;">
+      <p style="font-size:14px; font-weight:700; color:var(--alerta-rojo); margin:0;">
+        ⚠️ IMPORTANTE: A partir del día 20 sin ingreso, el aprendiz entra automáticamente en estado de deserción.
+      </p>
+    </div>
+    <a href="https://normograma.sena.edu.co/compilacion/docs/acuerdo_sena_0009_2024.htm" 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="normativa-link">
+      📄 Consultar Acuerdo Completo
+      <span>↗</span>
+    </a>
+  </div>
+
+  <!-- ESTADÍSTICAS -->
+  <div class="stats-grid">
+    <div class="stat-card activo">
+      <div class="stat-numero">34</div>
+      <div class="stat-label">✅ Activos (< 20 días)</div>
+    </div>
+    <div class="stat-card desercion">
+      <div class="stat-numero">16</div>
+      <div class="stat-label">🚨 En Deserción (≥ 20 días)</div>
+    </div>
+    <div class="stat-card desercion">
+      <div class="stat-numero">3</div>
+      <div class="stat-label">❌ Sin Registro de Ingreso</div>
+    </div>
+    <div class="stat-card" style="border-color:var(--acento-azul);">
+      <div class="stat-numero" style="color:var(--acento-azul);">50</div>
+      <div class="stat-label">📊 Total de Aprendices</div>
+    </div>
+  </div>
+
+  <!-- LEYENDA -->
+  <div class="leyenda-box">
+    <h3 class="leyenda-titulo">📊 Clasificación de Estados según Acuerdo SENA 0009-2024</h3>
+    <div class="leyenda-items">
+      <div class="leyenda-item">
+        <div class="leyenda-color" style="background:rgba(16,185,129,0.2); border:2px solid var(--exito-verde);"></div>
+        <span class="leyenda-texto"><strong>✅ Activo:</strong> Último ingreso hace menos de 20 días</span>
+      </div>
+      <div class="leyenda-item">
+        <div class="leyenda-color" style="background:rgba(239,68,68,0.2); border:2px solid var(--alerta-rojo);"></div>
+        <span class="leyenda-texto"><strong>🚨 En Deserción:</strong> 20 o más días sin ingreso a la plataforma</span>
+      </div>
+      <div class="leyenda-item">
+        <div class="leyenda-color" style="background:rgba(107,114,128,0.2); border:2px solid #6b7280;"></div>
+        <span class="leyenda-texto"><strong>❌ Sin Registro:</strong> Nunca han ingresado a Zajuna</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="tabla-container">
+    <div class="tabla-header">
+      <h3>📋 Registro Detallado de Aprendices</h3>
+      <p>Total de aprendices: 50 | Última actualización: 4 de marzo de 2026</p>
+    </div>
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre del Aprendiz</th>
+            <th>Último Ingreso</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="numero-cell">1</td>
+            <td class="nombre-cell">CRISTIAN ANDRES ESTRADA GELVIS</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 minutos 39 segundos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">2</td>
+            <td class="nombre-cell">JHONATAN ANDRES FUENTES AGAMEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              3 minutos 58 segundos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">3</td>
+            <td class="nombre-cell">ALEJANDRO SILVA JARAMILLO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              7 minutos 4 segundos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">4</td>
+            <td class="nombre-cell">NELCY YASMIN CELY JIMENEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              10 minutos 48 segundos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">5</td>
+            <td class="nombre-cell">ROBERT ANDRES RODRIGUEZ LOPEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              30 minutos 43 segundos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">6</td>
+            <td class="nombre-cell">JOHAN RICARDO RODRIGUEZ CASTRO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 hora 41 minutos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">7</td>
+            <td class="nombre-cell">JOSUE GABRIEL MURCIA OLARTE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 hora 49 minutos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">8</td>
+            <td class="nombre-cell">LUIS CHRISTIAN GONZALEZ TORRES</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              3 horas 2 minutos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">9</td>
+            <td class="nombre-cell">ANDERSON JAIR ARANGO ARIAS</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              3 horas 4 minutos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">10</td>
+            <td class="nombre-cell">DARLY FALCO MEDRANO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              3 horas 43 minutos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">11</td>
+            <td class="nombre-cell">LUIS GIOVANNI BURBANO LOPEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              4 horas 1 minutos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">12</td>
+            <td class="nombre-cell">JUAN JOSE RUIZ BUSTAMANTE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              6 horas 27 minutos
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">13</td>
+            <td class="nombre-cell">JUAN DAVID REINA GONZALEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 día 4 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">14</td>
+            <td class="nombre-cell">MIGUEL SANTIAGO MIRANDA VERA</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 día 4 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">15</td>
+            <td class="nombre-cell">DANIEL SEBASTIAN DIAZ MORALES</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 día 7 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">16</td>
+            <td class="nombre-cell">GARY WILLIAM GARCIA TORRES</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 día 9 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">17</td>
+            <td class="nombre-cell">JUAN FERNANDO GOMEZ ROJAS</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              1 día 23 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">18</td>
+            <td class="nombre-cell">JUAN FERNANDO GIL COLORADO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              2 días 1 hora
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">19</td>
+            <td class="nombre-cell">ANDREA CAROLINA BLANCO ESCOBAR</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              2 días 2 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">20</td>
+            <td class="nombre-cell">NIKOL DAYANN CONTRERAS GUERRERO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              3 días
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">21</td>
+            <td class="nombre-cell">MARLON CERON VILLAREAL</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              3 días 11 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">22</td>
+            <td class="nombre-cell">JENNY PATRICIA LEMUS ARDILA</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              5 días 6 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">23</td>
+            <td class="nombre-cell">SEBASTIAN NUÑEZ ALZATE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              5 días 11 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">24</td>
+            <td class="nombre-cell">GABRIELA SUSANO DUARTE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              5 días 21 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">25</td>
+            <td class="nombre-cell">RACHAEL VALENTINA GOMEZ RIVERA</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              5 días 23 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">26</td>
+            <td class="nombre-cell">DANIEL CAMILO DIAZ MARTINEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              5 días 23 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">27</td>
+            <td class="nombre-cell">VALENTINA MENA PASSO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              6 días
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">28</td>
+            <td class="nombre-cell">JUAN CAMILO CHILA DIAZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              7 días 11 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">29</td>
+            <td class="nombre-cell">FABIAN ALEXIS DURAN APONTE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              12 días 5 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">30</td>
+            <td class="nombre-cell">DIANA PAOLA LARA LATORRE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              12 días 23 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">31</td>
+            <td class="nombre-cell">JUAN PABLO PINEDA CUBIDES</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              13 días 6 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">32</td>
+            <td class="nombre-cell">ANDRES FELIPE DOMINGUEZ ROSERO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              13 días 12 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">33</td>
+            <td class="nombre-cell">ALEJANDRO MARULANDA LOPEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              16 días 11 horas
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr>
+            <td class="numero-cell">34</td>
+            <td class="nombre-cell">JUAN DAVID LONDOÑO VIDAL</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--exito-verde);">●</span>
+              19 días 1 hora
+            </td>
+            <td><span class="status-badge activo">✅ Activo</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">35</td>
+            <td class="nombre-cell">LUIS ERNESTO CORTES RODRIGUEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              21 días
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">36</td>
+            <td class="nombre-cell">JULIO CESAR VILLALOBOS AGUIRRE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              21 días 5 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">37</td>
+            <td class="nombre-cell">LUZ DARY GONZALEZ MARIN</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              21 días 23 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">38</td>
+            <td class="nombre-cell">JORGE LUIS ALDANA HERNANDEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              22 días 5 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">39</td>
+            <td class="nombre-cell">NICOLAS JUNIOR ROJAS POLOCHE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              24 días 3 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">40</td>
+            <td class="nombre-cell">JHONATAN FLOREZ LOPEZ</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              26 días 23 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">41</td>
+            <td class="nombre-cell">JULIAN MAURICIO POLANIA FIGUEROA</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              27 días
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">42</td>
+            <td class="nombre-cell">ANGELO ANDREY CARRASCAL BAYONA</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              29 días 10 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 En Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">43</td>
+            <td class="nombre-cell">NASLY YURLAY SOUZA RESTREPO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              75 días 4 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">44</td>
+            <td class="nombre-cell">KEMER GUZMAN CUERVO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              75 días 7 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">45</td>
+            <td class="nombre-cell">JUAN FELIPE GIRALDO CALLE</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              77 días 22 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">46</td>
+            <td class="nombre-cell">LAURA ALEJANDRA TORRES MORA</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              78 días 12 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(239,68,68,0.1);">
+            <td class="numero-cell">47</td>
+            <td class="nombre-cell">KEVIN ALEJANDRO TORRES GUIO</td>
+            <td class="ingreso-cell">
+              <span style="color:var(--alerta-rojo);">●</span>
+              84 días 3 horas
+            </td>
+            <td><span class="status-badge desercion">🚨 Deserción</span></td>
+          </tr>
+          <tr style="background:rgba(107,114,128,0.1);">
+            <td class="numero-cell">48</td>
+            <td class="nombre-cell">JORGE ORLANDO ESTRADA FLOREZ</td>
+            <td class="ingreso-cell">
+              <span style="color:#6b7280;">●</span>
+              Nunca
+            </td>
+            <td><span class="status-badge nunca">❌ Sin Registro</span></td>
+          </tr>
+          <tr style="background:rgba(107,114,128,0.1);">
+            <td class="numero-cell">49</td>
+            <td class="nombre-cell">SHARIN STHEPANIE SIERRA BASTOS</td>
+            <td class="ingreso-cell">
+              <span style="color:#6b7280;">●</span>
+              Nunca
+            </td>
+            <td><span class="status-badge nunca">❌ Sin Registro</span></td>
+          </tr>
+          <tr style="background:rgba(107,114,128,0.1);">
+            <td class="numero-cell">50</td>
+            <td class="nombre-cell">DAVID STEVEN AREVALO MARTINE</td>
+            <td class="ingreso-cell">
+              <span style="color:#6b7280;">●</span>
+              Nunca
+            </td>
+            <td><span class="status-badge nunca">❌ Sin Registro</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p>Documento <span>Seguimiento de Deserción - Zajuna LMS</span></p>
+  <p>Programa <span>Análisis y Desarrollo de Software</span> · <span>SENA Huila</span></p>
+  <p>Generado: <span>4 de marzo de 2026</span> · Instructor: <span>Julián Andrés Trujillo Morales</span></p>
+</footer>
+
+</body>
+</html>
